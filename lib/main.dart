@@ -128,6 +128,7 @@ class PantallaPrincipal extends StatelessWidget {
       ),
     );
   }
+}
   class AgendaScreen extends StatelessWidget {
   AgendaScreen({super.key});
 
@@ -259,6 +260,148 @@ class PantallaPrincipal extends StatelessWidget {
       ),
     );
   }
+  }
+    class NormasScreen extends StatelessWidget {
+  NormasScreen({super.key});
+
+  final List<Map<String, dynamic>> normas = [
+    {
+      'icono': Icons.access_time,
+      'titulo': 'Llegar puntualmente',
+      'descripcion': 'Ingresar a tiempo a las clases y actividades.',
+    },
+    {
+      'icono': Icons.record_voice_over,
+      'titulo': 'Respetar la palabra',
+      'descripcion': 'Escuchar con atención a compañeros e instructor.',
+    },
+    {
+      'icono': Icons.computer,
+      'titulo': 'Cuidar los equipos',
+      'descripcion': 'Usar correctamente los computadores y materiales.',
+    },
+    {
+      'icono': Icons.cleaning_services,
+      'titulo': 'Mantener limpio',
+      'descripcion': 'Conservar el ambiente ordenado y limpio.',
+    },
+    {
+      'icono': Icons.people,
+      'titulo': 'Participar en clase',
+      'descripcion': 'Aportar ideas y trabajar en equipo.',
+    },
+    {
+      'icono': Icons.assignment_turned_in,
+      'titulo': 'Entregar evidencias',
+      'descripcion': 'Presentar actividades y trabajos a tiempo.',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Normas del Ambiente'),
+        centerTitle: true,
+      ),
+
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+
+            children: [
+              const Text(
+                'Normas del ambiente',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              const Text(
+                'Estas normas ayudan a mantener un ambiente de formación respetuoso, organizado y agradable para todos.',
+                style: TextStyle(fontSize: 16),
+              ),
+
+              const SizedBox(height: 20),
+
+              Column(
+                children: normas.map((norma) {
+                  return Card(
+                    elevation: 4,
+                    margin: const EdgeInsets.only(bottom: 15),
+
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(12),
+
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.red,
+                        child: Icon(
+                          norma['icono'],
+                          color: Colors.white,
+                        ),
+                      ),
+
+                      title: Text(
+                        norma['titulo'],
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      subtitle: Text(
+                        norma['descripcion'],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+
+              const SizedBox(height: 20),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+
+                decoration: BoxDecoration(
+                  color: Colors.red.shade100,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+
+                  children: [
+                    Text(
+                      'Compromiso del aprendiz',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 10),
+
+                    Text(
+                      'Me comprometo a respetar las normas del ambiente de formación, participar activamente y mantener una convivencia adecuada con mis compañeros e instructores.',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+    }
   class CompraScreen extends StatelessWidget {
   CompraScreen({super.key});
 
@@ -383,131 +526,9 @@ class PantallaPrincipal extends StatelessWidget {
         ),
       ),
     );
-    class CompraScreen extends StatelessWidget {
-  CompraScreen({super.key});
-
-  final List<Map<String, dynamic>> productos = [
-    {'nombre': 'Camiseta', 'precio': '\$45.000', 'icono': Icons.checkroom},
-    {'nombre': 'Gorra', 'precio': '\$30.000', 'icono': Icons.sports_baseball},
-    {'nombre': 'Zapatos', 'precio': '\$120.000', 'icono': Icons.hiking},
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Resumen de Compra'), centerTitle: true),
-
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            const Text(
-              'Tienda Fashion Store',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 20),
-
-            Card(
-              elevation: 4,
-
-              child: Column(
-                children: productos.map((producto) {
-                  return ListTile(
-                    leading: Icon(producto['icono']),
-                    title: Text(producto['nombre']),
-                    trailing: Text(producto['precio']),
-                  );
-                }).toList(),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Card(
-              elevation: 4,
-
-              child: const Padding(
-                padding: EdgeInsets.all(16),
-
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [Text('Subtotal'), Text('\$195.000')],
-                    ),
-
-                    SizedBox(height: 10),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [Text('Envío'), Text('\$10.000')],
-                    ),
-
-                    Divider(height: 30),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Total',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-
-                        Text(
-                          '\$205.000',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.red,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-
-              decoration: BoxDecoration(
-                color: Colors.red.shade100,
-                borderRadius: BorderRadius.circular(12),
-              ),
-
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-
-                children: [
-                  Icon(Icons.shopping_cart_checkout, color: Colors.red),
-
-                  SizedBox(width: 10),
-
-                  Text(
-                    'Compra lista para confirmar',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 30),
-          ],
-        ),
-      ),
-    );
   }
+  }
+   
   class SeguridadScreen extends StatelessWidget {
   SeguridadScreen({super.key});
 
@@ -631,6 +652,7 @@ class PantallaPrincipal extends StatelessWidget {
         ),
       ),
     );
+  }
   }
   class RankingScreen extends StatelessWidget {
   RankingScreen({super.key});
